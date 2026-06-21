@@ -1,0 +1,130 @@
+name: Flutter CI
+
+# Runs on every push/PR to main, plus on-demand via the Actions tab.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# Cancel superseded runs on the same branch to save CI minutes.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_CHANNEL: stable
+
+jobs:
+  # ---------------------------------------------------------------------
+  # Static analysis + unit tests. This is the required check for PRs.
+  # ---------------------------------------------------------------------
+  analyze-and-test:
+    name: Analyze & test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: ${{ env.FLUTTER_CHANNEL }}
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed .
+        continue-on-error: true # style nit, shouldn't fail the build
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Run tests
+        run: flutter test --coverage
+
+      - name: Upload coverage
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage/
+          if-no-files-found: ignore
+
+  # ---------------------------------------------------------------------
+  # Web build. This repo intentionally ships lib/ + Firebase config only
+  # (no android/ios/web folders), so each platform job backfills the
+  # native scaffolding with `flutter create .` before building. That
+  # command never touches existing files (lib/, pubspec.yaml, etc.) — it
+  # only fills in what's missing. See SETUP.md / README.md.
+  # ---------------------------------------------------------------------
+  build-web:
+    name: Build (Web)
+    needs: analyze-and-test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: ${{ env.FLUTTER_CHANNEL }}
+          cache: true
+
+      - name: Add web platform support
+        run: flutter create . --platforms=web --org com.example
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build web release
+        run: flutter build web --release
+
+      - name: Upload web build
+        uses: actions/upload-artifact@v4
+        with:
+          name: tide-web-build
+          path: build/web
+
+  # ---------------------------------------------------------------------
+  # Android debug APK. Uses the placeholder Firebase config, so it's a
+  # compile check, not a release artifact — fine for CI, not for the
+  # Play Store. Run `flutterfire configure` locally for a real build.
+  # ---------------------------------------------------------------------
+  build-android:
+    name: Build (Android debug APK)
+    needs: analyze-and-test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: ${{ env.FLUTTER_CHANNEL }}
+          cache: true
+
+      - name: Add Android platform support
+        run: flutter create . --platforms=android --org com.example
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build debug APK
+        run: flutter build apk --debug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: tide-debug-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk

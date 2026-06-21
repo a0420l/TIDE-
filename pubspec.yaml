@@ -1,0 +1,30 @@
+name: tide
+description: Tide — a task app with Gemini-powered Gen AI, on your Firebase backend.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # Your Firebase backend
+  firebase_core: ^3.8.0
+  cloud_firestore: ^5.5.0
+  firebase_auth: ^5.3.3
+  firebase_storage: ^12.4.0
+
+  # Gen AI integration (Gemini via Firebase AI Logic + App Check)
+  firebase_ai: ^2.0.0
+  firebase_app_check: ^0.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true

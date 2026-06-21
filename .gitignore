@@ -1,0 +1,70 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+pubspec.lock
+coverage/
+app.*.symbols
+app.*.map.json
+
+# This repo ships lib/ + Firebase config only. `flutter create .` (run by
+# CI and the Codespaces setup script) backfills these natively-generated
+# platform folders — uncomment any of them here if you'd rather keep your
+# local platform projects untracked instead of committing them.
+# /android/
+# /ios/
+# /web/
+# /linux/
+# /macos/
+# /windows/
+
+# Android
+**/android/**/local.properties
+**/android/.gradle/
+**/android/captures/
+**/android/gradlew
+**/android/gradlew.bat
+**/android/app/debug
+**/android/app/profile
+**/android/app/release
+**/android/key.properties
+**/*.keystore
+**/*.jks
+
+# iOS / macOS
+**/ios/Flutter/.last_build_id
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
+**/ios/Runner/GeneratedPluginRegistrant.*
+**/*.mode1v3
+**/*.mode2v3
+**/*.moved-aside
+**/*.pbxuser
+**/*.perspectivev3
+**/xcuserdata/
+**/DerivedData/
+**/.generated/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# Firebase — never commit real keys
+# (firebase_options.dart here is a placeholder; flutterfire configure overwrites it)
+.firebase/
+firebase-debug.log
+**/android/app/google-services.json
+**/ios/Runner/GoogleService-Info.plist
+
+# OS
+.DS_Store
+Thumbs.db
