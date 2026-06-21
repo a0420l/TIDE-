@@ -6,11 +6,9 @@ AI** layer wired on top via **Firebase AI Logic** — so the API key never
 lives in the app and there's no server to run. App Check is the secure
 bridge.
 
-[![Flutter CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/OWNER/REPO)
+[![Flutter CI](https://github.com/a0420l/TIDE-/actions/workflows/ci.yml/badge.svg)](https://github.com/a0420l/TIDE-/actions/workflows/ci.yml)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/a0420l/TIDE-)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-
-> Replace `OWNER/REPO` above with your GitHub username/repo once it's pushed.
 
 ---
 
@@ -27,9 +25,9 @@ CI and the Codespaces setup script both do this automatically.
 2. Wait for the container to finish bootstrapping (~2–3 min the first time —
    it clones the Flutter SDK and runs `flutter create .`).
 3. Run the app on the web:
-   ```bash
+```bash
    flutter run -d web-server --web-hostname 0.0.0.0 --web-port 8080
-   ```
+```
    then open the forwarded **Flutter Web** port from the **Ports** tab.
 
    Codespaces has no Android emulator (no KVM access), so use Flutter Web for
@@ -39,8 +37,8 @@ CI and the Codespaces setup script both do this automatically.
 ### Option B — Local machine
 
 ```bash
-git clone https://github.com/OWNER/REPO.git
-cd tide
+git clone https://github.com/a0420l/TIDE-.git
+cd TIDE-
 flutter create . --platforms=android,ios,web   # backfills native platform folders
 flutter pub get
 flutterfire configure                           # writes your real lib/firebase_options.dart
